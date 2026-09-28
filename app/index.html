@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Task Board | DevOps Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">📋</div>
+                <div>
+                    <h1>Kanban Task Board</h1>
+                    <p class="subtitle">DevOps Automated Deployment Demo • LocalStorage Powered</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-add-task" class="btn btn-primary">+ Add New Task</button>
+                <button id="btn-clear-completed" class="btn btn-secondary">Clear Completed</button>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <span class="stat-label">Total Tasks</span>
+                <span id="stat-total" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">To Do</span>
+                <span id="stat-todo" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">In Progress</span>
+                <span id="stat-in-progress" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Done</span>
+                <span id="stat-done" class="stat-value">0</span>
+            </div>
+        </div>
+
+        <!-- Board Columns -->
+        <main class="kanban-board">
+            <!-- To Do Column -->
+            <section class="kanban-column" id="col-todo" data-status="todo">
+                <div class="column-header status-todo">
+                    <h2><span>🔴</span> To Do</h2>
+                    <span class="task-count" id="count-todo">0</span>
+                </div>
+                <div class="task-list" id="list-todo">
+                    <!-- Dynamic tasks -->
+                </div>
+            </section>
+
+            <!-- In Progress Column -->
+            <section class="kanban-column" id="col-in-progress" data-status="in-progress">
+                <div class="column-header status-in-progress">
+                    <h2><span>🟡</span> In Progress</h2>
+                    <span class="task-count" id="count-in-progress">0</span>
+                </div>
+                <div class="task-list" id="list-in-progress">
+                    <!-- Dynamic tasks -->
+                </div>
+            </section>
+
+            <!-- Done Column -->
+            <section class="kanban-column" id="col-done" data-status="done">
+                <div class="column-header status-done">
+                    <h2><span>🟢</span> Done</h2>
+                    <span class="task-count" id="count-done">0</span>
+                </div>
+                <div class="task-list" id="list-done">
+                    <!-- Dynamic tasks -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Task Modal -->
+        <div class="modal-overlay" id="task-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Add New Task</h3>
+                    <button class="modal-close" id="btn-close-modal">&times;</button>
+                </div>
+                <form id="task-form">
+                    <input type="hidden" id="task-id">
+                    <div class="form-group">
+                        <label for="task-title">Task Title *</label>
+                        <input type="text" id="task-title" placeholder="e.g. Set up Jenkins CI/CD Pipeline" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-desc">Description</label>
+                        <textarea id="task-desc" rows="3" placeholder="Provide details about this task..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-priority">Priority</label>
+                            <select id="task-priority">
+                                <option value="low">Low Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-status">Status</label>
+                            <select id="task-status">
+                                <option value="todo">To Do</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="done">Done</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-task">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="btn-save-task">Save Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

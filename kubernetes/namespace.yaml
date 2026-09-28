@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kanban-system
+  labels:
+    name: kanban-system
+    app: kanban-task-board

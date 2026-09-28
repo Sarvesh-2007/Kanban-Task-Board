@@ -1,0 +1,32 @@
+# Environment & Secrets
+.env
+*.env
+*.pem
+*.key
+*.crt
+*.pub
+id_rsa
+id_rsa.pub
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.backup
+*.tfvars
+tfplan
+
+# Ansible
+ansible/*.retry
+
+# Python / Tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

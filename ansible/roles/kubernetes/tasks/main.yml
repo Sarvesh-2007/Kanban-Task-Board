@@ -1,0 +1,27 @@
+---
+- name: Download kubectl binary
+  get_url:
+    url: "https://dl.k8s.io/release/v1.28.2/bin/linux/amd64/kubectl"
+    dest: /usr/local/bin/kubectl
+    mode: '0755'
+
+- name: Verify kubectl installation
+  command: kubectl version --client
+  register: kubectl_version_output
+  changed_when: false
+
+- name: Display kubectl version output
+  debug:
+    msg: "{{ kubectl_version_output.stdout }}"
+
+- name: Download AWS CLI v2
+  unarchive:
+    src: "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip"
+    dest: /tmp
+    remote_src: yes
+  when: ansible_facts['os_family'] == 'Debian'
+
+- name: Run AWS CLI installer
+  command: /tmp/aws/install --update
+  args:
+    creates: /usr/local/bin/aws

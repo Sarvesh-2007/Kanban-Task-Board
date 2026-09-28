@@ -1,0 +1,14 @@
+.git
+.gitignore
+.dockerignore
+terraform/
+ansible/
+kubernetes/
+docs/
+tests/
+scripts/
+Jenkinsfile
+README.md
+SECURITY.md
+*.md
+*.log

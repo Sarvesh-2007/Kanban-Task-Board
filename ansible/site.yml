@@ -1,0 +1,10 @@
+---
+- name: Configure Server Infrastructure for Kanban Task Board
+  hosts: cluster
+  become: yes
+  gather_facts: yes
+
+  roles:
+    - docker
+    - kubernetes
+    - application

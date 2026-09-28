@@ -1,0 +1,20 @@
+---
+- name: Create Kubernetes namespace for application
+  command: kubectl create namespace kanban-system --dry-run=client -o yaml | kubectl apply -f -
+  register: ns_create
+  changed_when: "'created' in ns_create.stdout or 'configured' in ns_create.stdout"
+
+- name: Create app directory structure on host
+  file:
+    path: /opt/kanban-task-board/manifests
+    state: directory
+    mode: '0755'
+
+- name: Verify cluster connectivity
+  command: kubectl get nodes
+  register: k8s_nodes
+  changed_when: false
+
+- name: Output current node status
+  debug:
+    msg: "{{ k8s_nodes.stdout_lines }}"

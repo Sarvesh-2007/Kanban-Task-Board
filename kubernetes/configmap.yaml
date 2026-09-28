@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kanban-config
+  namespace: kanban-system
+  labels:
+    app: kanban-task-board
+data:
+  APP_ENV: "production"
+  APP_TITLE: "Kanban Task Board - DevOps Live System"
+  ENABLE_ANALYTICS: "false"
