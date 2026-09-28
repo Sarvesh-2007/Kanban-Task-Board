@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban DevOps Presentation Deck</title>
+    <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-4">
+    <div class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-xl p-6 shadow-lg max-w-4xl mx-auto flex flex-col justify-between min-h-[440px]">
+        
+        <!-- Header -->
+        <div class="flex justify-between items-center border-b border-[var(--border)] pb-3 mb-4">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">📋</span>
+                <div>
+                    <h2 class="text-lg font-bold text-[var(--foreground)]">Kanban Task Board DevOps Project</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">Academic Assessment Presentation Deck</p>
+                </div>
+            </div>
+            <div class="text-xs font-semibold px-3 py-1 bg-[var(--accent)] text-[var(--foreground)] rounded-full">
+                Slide <span id="slide-num">1</span> of 10
+            </div>
+        </div>
+
+        <!-- Slide Content Area -->
+        <div id="slide-content" class="flex-grow flex flex-col justify-center">
+            <!-- Dynamic slides rendered via JS -->
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-4 border-t border-[var(--border)] mt-4">
+            <button id="btn-prev" onclick="prevSlide()" class="px-4 py-2 bg-[var(--secondary)] text-[var(--secondary-foreground)] text-sm font-semibold rounded-lg hover:opacity-80 disabled:opacity-40 transition">
+                ← Previous
+            </button>
+            <div class="flex gap-1" id="dots-container"></div>
+            <button id="btn-next" onclick="nextSlide()" class="px-4 py-2 bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold rounded-lg hover:opacity-90 transition">
+                Next →
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const slides = [
+            {
+                title: "1. Project Overview & Objectives",
+                subtitle: "End-to-End DevOps Automation for HTML5 Kanban Board",
+                content: `
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-[var(--background)] rounded-lg border border-[var(--border)]">
+                            <strong class="text-[var(--primary)] font-semibold">Problem Statement:</strong> Deliver a fully automated, zero-downtime deployment pipeline for the Kanban Task Board application across GitHub, Jenkins, Docker, Terraform, Ansible, and AWS EKS Kubernetes.
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="p-2 border border-[var(--border)] rounded bg-[var(--card)]"><strong>Application:</strong> HTML5 Drag-and-Drop + LocalStorage Persistence</div>
+                            <div class="p-2 border border-[var(--border)] rounded bg-[var(--card)]"><strong>CI/CD:</strong> Jenkins 12-Stage Declarative Pipeline</div>
+                            <div class="p-2 border border-[var(--border)] rounded bg-[var(--card)]"><strong>IaC & Config:</strong> Terraform (AWS EKS) + Ansible Playbooks</div>
+                            <div class="p-2 border border-[var(--border)] rounded bg-[var(--card)]"><strong>Orchestration:</strong> Kubernetes Rolling Updates, Self-Healing, HPA</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "2. DevOps Pipeline Architecture",
+                subtitle: "Automated Software Delivery Flow",
+                content: `
+                    <div class="text-xs space-y-2">
+                        <div class="flex items-center gap-2 p-2 bg-[var(--background)] rounded border border-[var(--border)] font-mono">
+                            <span class="font-bold text-blue-400">GitHub</span> → 
+                            <span class="font-bold text-red-400">Jenkins</span> → 
+                            <span class="font-bold text-sky-400">Docker</span> → 
+                            <span class="font-bold text-purple-400">Terraform</span> → 
+                            <span class="font-bold text-cyan-400">Ansible</span> → 
+                            <span class="font-bold text-emerald-400">Kubernetes</span>
+                        </div>
+                        <ul class="list-disc pl-5 space-y-1 text-[var(--muted-foreground)]">
+                            <li><strong>GitHub Webhook:</strong> Instant build trigger upon code push to <code class="bg-[var(--card)] px-1">main</code> or <code class="bg-[var(--card)] px-1">develop</code>.</li>
+                            <li><strong>Jenkins Declarative Pipeline:</strong> Executes automated tests, builds Nginx container, applies IaC, and performs rollout check.</li>
+                            <li><strong>AWS EKS Infrastructure:</strong> Multi-AZ VPC, EKS Cluster, and managed node groups provisioned by Terraform.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                title: "3. HTML5 Kanban Application",
+                subtitle: "Pure ES6 Client-Side Single Page Application",
+                content: `
+                    <div class="grid grid-cols-3 gap-2 text-xs text-center">
+                        <div class="p-3 border border-red-500/30 bg-red-500/10 rounded-lg">
+                            <h4 class="font-bold text-red-400 text-sm">🔴 To Do</h4>
+                            <p class="text-[var(--muted-foreground)] mt-1">Pending tasks ready for processing</p>
+                        </div>
+                        <div class="p-3 border border-yellow-500/30 bg-yellow-500/10 rounded-lg">
+                            <h4 class="font-bold text-yellow-400 text-sm">🟡 In Progress</h4>
+                            <p class="text-[var(--muted-foreground)] mt-1">Active drag-and-drop tasks</p>
+                        </div>
+                        <div class="p-3 border border-green-500/30 bg-green-500/10 rounded-lg">
+                            <h4 class="font-bold text-green-400 text-sm">🟢 Done</h4>
+                            <p class="text-[var(--muted-foreground)] mt-1">Completed & saved in LocalStorage</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-center text-[var(--muted-foreground)] mt-3">Supports full CRUD operations, HTML5 Drag & Drop API, priority tagging, and zero backend dependencies.</p>
+                `
+            },
+            {
+                title: "4. Automated Testing & Validation",
+                subtitle: "Dual-Layer Python Test Suite",
+                content: `
+                    <div class="space-y-2 text-xs">
+                        <div class="p-2 border border-[var(--border)] bg-[var(--background)] rounded">
+                            <span class="font-semibold text-emerald-400">✓ tests/test_app.py:</span> Validates HTML5 DOM elements, Kanban column IDs, JS event handlers (<code class="bg-[var(--card)] px-1">dragstart</code>, <code class="bg-[var(--card)] px-1">drop</code>), and LocalStorage keys.
+                        </div>
+                        <div class="p-2 border border-[var(--border)] bg-[var(--background)] rounded">
+                            <span class="font-semibold text-emerald-400">✓ tests/test_configs.py:</span> Validates syntax and presence of Dockerfile, Jenkinsfile, Terraform <code class="bg-[var(--card)] px-1">.tf</code> files, Ansible playbooks, and Kubernetes manifests.
+                        </div>
+                        <div class="p-2 bg-emerald-900/30 border border-emerald-500/40 text-emerald-300 rounded font-mono text-center">
+                            Ran 9 tests in 0.005s — OK
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "5. Docker Containerization",
+                subtitle: "Lightweight Production Nginx Container",
+                content: `
+                    <div class="text-xs space-y-2">
+                        <p><strong>Base Image:</strong> <code class="bg-[var(--background)] px-1 py-0.5 rounded border border-[var(--border)]">nginx:1.25-alpine</code> (~20MB minimal memory footprint).</p>
+                        <p><strong>Security Headers:</strong> Custom <code class="bg-[var(--background)] px-1 py-0.5 rounded border border-[var(--border)]">docker/nginx.conf</code> enforcing X-Frame-Options, Content-Security-Policy, and Gzip compression.</p>
+                        <p><strong>Container Probes:</strong> Includes <code class="bg-[var(--background)] px-1 py-0.5 rounded border border-[var(--border)]">/healthz</code> endpoint checked via Docker <code class="bg-[var(--background)] px-1 py-0.5 rounded border border-[var(--border)]">HEALTHCHECK</code>.</p>
+                        <div class="p-2 bg-[var(--background)] border border-[var(--border)] rounded font-mono">
+                            $ docker build -t devopsdemo/kanban-task-board:1.0.0 .
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "6. Jenkins 12-Stage CI/CD Pipeline",
+                subtitle: "Declarative Pipeline Automation",
+                content: `
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <div class="p-1.5 border border-[var(--border)] rounded bg-[var(--background)]">1. Checkout Source</div>
+                        <div class="p-1.5 border border-[var(--border)] rounded bg-[var(--background)]">2. Validate Configurations</div>
+                        <div class="p-1.5 border border-[var(--border)] rounded bg-[var(--background)]">3. Automated Unit Testing</div>
+                        <div class="p-1.5 border border-[var(--border)] rounded bg-[var(--background)]">4. Build Docker Image</div>
+                        <div class="p-1.5 border border-[var(--border)] rounded bg-[var(--background)]">5. Security Scan</div>
+                        <div class="p-1.5 border border-[var(--border)] rounded bg-[var(--background)]">6. Push Docker Registry</div>
+                        <div class="p-1.5 border border-[var(--border)] rounded bg-[var(--background)]">7. Terraform Plan</div>
+                        <div class="p-1.5 border border-[var(--border)] rounded bg-[var(--background)]">8. Terraform Apply</div>
+                        <div class="p-1.5 border border-[var(--border)] rounded bg-[var(--background)]">9. Ansible Config</div>
+                        <div class="p-1.5 border border-[var(--border)] rounded bg-[var(--background)]">10. Kubernetes Deploy</div>
+                        <div class="p-1.5 border border-[var(--border)] rounded bg-[var(--background)]">11. Verify Rollout</div>
+                        <div class="p-1.5 border border-[var(--border)] rounded bg-[var(--background)]">12. Smoke Test</div>
+                    </div>
+                `
+            },
+            {
+                title: "7. Infrastructure as Code & Ansible",
+                subtitle: "AWS EKS Cloud Provisioning & Server Setup",
+                content: `
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 border border-[var(--border)] bg-[var(--background)] rounded-lg">
+                            <h4 class="font-bold text-[var(--primary)] mb-1">Terraform (AWS EKS)</h4>
+                            <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+                                <li>Custom VPC & Subnets (2 AZs)</li>
+                                <li>Security Groups & Route Tables</li>
+                                <li>EKS Cluster & Managed Node Group</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 border border-[var(--border)] bg-[var(--background)] rounded-lg">
+                            <h4 class="font-bold text-[var(--primary)] mb-1">Ansible Playbooks</h4>
+                            <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+                                <li>Idempotent <code class="bg-[var(--card)] px-1">site.yml</code></li>
+                                <li>Docker & Kubectl installation</li>
+                                <li>Host directory & namespace setup</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "8. Kubernetes Orchestration & Rolling Updates",
+                subtitle: "Zero-Downtime Releases & ClusterIP Service",
+                content: `
+                    <div class="space-y-2 text-xs">
+                        <div class="p-2 border border-[var(--border)] bg-[var(--background)] rounded">
+                            <strong>RollingUpdate Strategy:</strong> Configured with <code class="text-blue-400">maxSurge: 1</code> and <code class="text-blue-400">maxUnavailable: 0</code> to guarantee 100% capacity during releases.
+                        </div>
+                        <div class="p-2 border border-[var(--border)] bg-[var(--background)] rounded">
+                            <strong>Ingress Routing:</strong> Nginx Ingress routes external traffic for host <code class="text-amber-400">kanban.local</code> to ClusterIP service on Port 80.
+                        </div>
+                        <div class="p-2 bg-blue-900/30 border border-blue-500/40 text-blue-200 rounded font-mono">
+                            $ kubectl set image deployment/kanban-task-board kanban-container=v2.0.0
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "9. Self-Healing & Elastic Scaling (HPA)",
+                subtitle: "Resilience & Automated Pod Scaling",
+                content: `
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 border border-emerald-500/30 bg-emerald-500/10 rounded-lg">
+                            <h4 class="font-bold text-emerald-400 mb-1">🛡️ Self-Healing</h4>
+                            <p class="text-[var(--muted-foreground)]">Startup, readiness, and liveness probes check <code class="bg-[var(--card)] px-1">/healthz</code>. Failed pods are killed and restarted automatically.</p>
+                        </div>
+                        <div class="p-3 border border-purple-500/30 bg-purple-500/10 rounded-lg">
+                            <h4 class="font-bold text-purple-400 mb-1">⚡ Auto-Scaling (HPA)</h4>
+                            <p class="text-[var(--muted-foreground)]">HPA scales pods dynamically between 2 and 10 replicas when average CPU utilization hits 70%.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "10. Key Viva Questions & Assessment Demo",
+                subtitle: "Essential Viva Highlights for Faculty Evaluation",
+                content: `
+                    <div class="space-y-2 text-xs">
+                        <p class="p-2 border border-[var(--border)] bg-[var(--background)] rounded">
+                            <strong>Q: How does self-healing work?</strong><br>
+                            <span class="text-[var(--muted-foreground)]">A: Kubernetes compares desired state (2 replicas) to current state. Deleting a pod triggers instant rescheduling by the kubelet.</span>
+                        </p>
+                        <p class="p-2 border border-[var(--border)] bg-[var(--background)] rounded">
+                            <strong>Q: How are credentials protected?</strong><br>
+                            <span class="text-[var(--muted-foreground)]">A: No plain-text keys exist in code. Secrets are injected dynamically using Jenkins Store and Kubernetes Secrets.</span>
+                        </p>
+                    </div>
+                `
+            }
+        ];
+
+        let currentSlide = 0;
+
+        function renderSlide() {
+            const slide = slides[currentSlide];
+            document.getElementById('slide-num').textContent = currentSlide + 1;
+            document.getElementById('slide-content').innerHTML = `
+                <div>
+                    <h3 class="text-base font-bold text-[var(--foreground)]">${slide.title}</h3>
+                    <p class="text-xs text-[var(--muted-foreground)] mb-4">${slide.subtitle}</p>
+                    ${slide.content}
+                </div>
+            `;
+
+            document.getElementById('btn-prev').disabled = currentSlide === 0;
+            document.getElementById('btn-next').disabled = currentSlide === slides.length - 1;
+
+            // Render Dots
+            const dotsContainer = document.getElementById('dots-container');
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                dot.className = `w-2 h-2 rounded-full transition-all ${idx === currentSlide ? 'bg-[var(--primary)] w-4' : 'bg-[var(--border)]'}`;
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                renderSlide();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                renderSlide();
+            }
+        }
+
+        renderSlide();
+    </script>
+</body>
+</html>
