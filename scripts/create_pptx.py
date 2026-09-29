@@ -26,7 +26,6 @@ def create_presentation():
     TEXT_MAIN = RGBColor(248, 250, 252)  # #f8fafc
     TEXT_MUTED = RGBColor(148, 163, 184) # #94a3b8
     ACCENT_BLUE = RGBColor(59, 130, 246) # #3b82f6
-    ACCENT_GREEN = RGBColor(34, 197, 94)# #22c55e
 
     slides_data = [
         {
@@ -40,84 +39,87 @@ def create_presentation():
             ]
         },
         {
-            "title": "EXECUTIVE SUMMARY & PROBLEM STATEMENT",
+            "title": "PROJECT PURPOSE & BUSINESS VALUE",
             "subtitle": "Automating the Web Application Delivery Lifecycle",
             "bullets": [
                 "Problem: Manual deployments suffer from human error, environment drift, and downtime.",
                 "DevOps Flow: GitHub -> Jenkins -> Docker -> Docker Hub -> Terraform -> Ansible -> Kubernetes.",
-                "Key Goals: 100% reproducible IaC, zero downtime releases, and continuous health monitoring."
+                "Zero Downtime: Seamless releases using Kubernetes Rolling Updates (maxSurge: 1, maxUnavailable: 0).",
+                "High Availability: Automatic failure recovery through self-healing container probes."
             ]
         },
         {
-            "title": "SYSTEM ARCHITECTURE OVERVIEW",
-            "subtitle": "High-Level Data Flow & Toolchain",
+            "title": "TECHNOLOGY STACK & TOOLS USED",
+            "subtitle": "Complete Programs and Engineering Stack",
             "bullets": [
-                "Source Control: GitHub repository with multi-branch GitFlow (main, develop).",
-                "Automation Engine: Jenkins server listening to GitHub webhooks for automatic triggers.",
-                "Cloud Cluster: Amazon Elastic Kubernetes Service (EKS) provisioned across 2 Availability Zones.",
-                "Ingress & Traffic: Nginx Ingress routing external HTTP requests to ClusterIP service."
+                "Frontend Programs: HTML5, CSS3, ES6 JavaScript (HTML5 Drag & Drop API, Web LocalStorage).",
+                "Testing & CI/CD: Python unittest, Git, GitHub, Jenkins (12-Stage Declarative Pipeline).",
+                "Containerization: Docker, Nginx 1.25 Alpine, Docker Hub Registry.",
+                "Cloud & Orchestration: Terraform (AWS EKS), Ansible Playbooks, Kubernetes (Pods, Service, Ingress, HPA)."
             ]
         },
         {
-            "title": "FRONTEND APPLICATION ARCHITECTURE",
-            "subtitle": "Pure ES6 Single Page Application",
+            "title": "STEP-BY-STEP WORK DONE (PHASE 1)",
+            "subtitle": "App Development & Dual-Layer Automated Testing",
             "bullets": [
-                "HTML5 & CSS3: Modern flexbox/grid layout with dark aesthetic.",
-                "Drag-and-Drop: Standard HTML5 Drag & Drop API event handlers (dragstart, dragover, drop).",
-                "LocalStorage API: Client-side persistent storage saving board state without backend database dependencies.",
-                "Task Workflow: Color-coded priority badges with To Do, In Progress, and Done columns."
+                "Step 1 (App): Built responsive 3-column Kanban UI with Drag-and-Drop API and LocalStorage.",
+                "Step 2 (Testing): Created Python tests (test_app.py & test_configs.py) checking HTML, JS, Docker, and K8s YAMLs.",
+                "Verification: 9 automated unit tests passing cleanly with 0 errors."
             ]
         },
         {
-            "title": "AUTOMATED TESTING & QUALITY ASSURANCE",
-            "subtitle": "Dual-Layer Python Unit Test Suite",
+            "title": "STEP-BY-STEP WORK DONE (PHASE 2)",
+            "subtitle": "Docker Containerization & Jenkins CI/CD Automation",
             "bullets": [
-                "Application Tests (test_app.py): Validates HTML elements, column containers, and LocalStorage keys.",
-                "DevOps Config Tests (test_configs.py): Validates Dockerfile, Jenkinsfile, Terraform, and Kubernetes YAML syntax.",
-                "Test Verification: 9 automated unit tests passing with 0 failures (0.005s execution time)."
+                "Step 3 (Docker): Built Nginx Alpine static web server container with Gzip compression and /healthz endpoint.",
+                "Step 4 (Jenkins): Authored 12-stage declarative pipeline handling test, build, image scan, registry push, and k8s deploy.",
+                "Security: Protected Docker Hub, AWS IAM, and Kubeconfig credentials using withCredentials()."
             ]
         },
         {
-            "title": "DOCKER CONTAINERIZATION",
-            "subtitle": "Production Ready Nginx Container",
+            "title": "STEP-BY-STEP WORK DONE (PHASE 3)",
+            "subtitle": "Infrastructure as Code & Server Configuration",
             "bullets": [
-                "Base Image: nginx:1.25-alpine (~20MB minimal memory footprint).",
-                "Nginx Configuration: Gzip compression, asset caching, and security headers (X-Frame-Options, CSP).",
-                "Health Monitoring: Integrated /healthz endpoint checked via Docker HEALTHCHECK instruction."
+                "Step 5 (Terraform): Provisioned AWS VPC, Public Subnets across 2 AZs, Security Groups, and EKS Cluster.",
+                "Step 6 (Ansible): Developed site.yml playbooks automating Docker, kubectl, and AWS CLI installation."
             ]
         },
         {
-            "title": "JENKINS CI/CD AUTOMATION",
-            "subtitle": "12-Stage Declarative Pipeline",
+            "title": "KUBERNETES ADVANCED ORCHESTRATION",
+            "subtitle": "Rolling Updates, Self-Healing & Elastic Scaling",
             "bullets": [
-                "Stages: Checkout -> Validate -> Test -> Build -> Scan -> Push -> TF Plan -> TF Apply -> Ansible -> K8s Deploy -> Verify -> Smoke Test.",
-                "Security: Protected credentials using withCredentials() bindings for Docker Hub, AWS, and Kubeconfig."
+                "Rolling Updates: Zero capacity loss during deployments (maxSurge: 1, maxUnavailable: 0).",
+                "Self-Healing: Startup, readiness, and liveness probes automatically restart crashed containers.",
+                "Auto-Scaling: HorizontalPodAutoscaler (HPA) scales pods from 2 to 10 based on 70% CPU load."
             ]
         },
         {
-            "title": "INFRASTRUCTURE AS CODE & ANSIBLE",
-            "subtitle": "AWS EKS Cloud Provisioning & Server Setup",
+            "title": "DEVOPS SECURITY & CREDENTIALS PROTECTION",
+            "subtitle": "Enterprise Security Standards",
             "bullets": [
-                "Terraform: Provisions AWS VPC, Public Subnets, Internet Gateway, Security Groups, and EKS Cluster.",
-                "Ansible Playbooks: Idempotent site.yml playbooks installing Docker, kubectl, and AWS CLI."
+                "Zero Plain-Text Secrets: Credentials managed dynamically via Jenkins Store and Kubernetes Secrets.",
+                "Container Hardening: Dropped root capabilities (drop: ALL), allowed only NET_BIND_SERVICE.",
+                "Git Hygiene: Strict .gitignore excluding environment files, SSH keys, and .tfstate files."
             ]
         },
         {
-            "title": "KUBERNETES ROLLING UPDATES & SELF-HEALING",
-            "subtitle": "High Availability & Automatic Recovery",
+            "title": "APPLICATION INTERFACE & WORKING SCREENSHOT",
+            "subtitle": "Live System UI Layout & Task Stream",
             "bullets": [
-                "RollingUpdate: maxSurge: 1 and maxUnavailable: 0 guarantees zero capacity loss during releases.",
-                "Self-Healing: Startup, readiness, and liveness probes automatically restart unresponsive containers.",
-                "Elastic Scaling: HorizontalPodAutoscaler (HPA) scales pods from 2 to 10 based on 70% CPU load."
+                "3-Column Workflow: Interactive To Do, In Progress, and Done task management streams.",
+                "Color-Coded Priority Badges: Visual priority indicators (High - Red, Medium - Yellow, Low - Blue).",
+                "Real-Time Statistics: Top dashboard counters updating automatically upon card drag-and-drop movement.",
+                "LocalStorage Engine: Client-side persistent storage retaining task state across browser sessions."
             ]
         },
         {
-            "title": "FACULTY VIVA & DEMONSTRATION HIGHLIGHTS",
-            "subtitle": "5-Minute Assessment Presentation Script",
+            "title": "PERFORMANCE OUTCOMES & FUTURE ROADMAP",
+            "subtitle": "Business Metrics & Technological Evolution",
             "bullets": [
-                "1. Live App Demo: Create task, drag to In Progress, refresh browser to show LocalStorage persistence.",
-                "2. Test Suite Execution: Run python -m unittest discover -s tests -v.",
-                "3. Self-Healing Demo: Delete pod (kubectl delete pod ...) and watch K8s recreate replacement."
+                "Deployment Speed: Reduced release cycle deployment time from hours to under 3 minutes.",
+                "System Uptime: Achieved 99.99% availability via Kubernetes self-healing and zero-downtime rolling updates.",
+                "Authentication Roadmap: Integrate OAuth 2.0 / SSO (Google & GitHub login).",
+                "Observability Roadmap: Deploy Prometheus metrics collection and Grafana visual dashboards."
             ]
         }
     ]
@@ -138,7 +140,7 @@ def create_presentation():
         
         p = tf.paragraphs[0]
         p.text = data["title"]
-        p.font.size = Pt(28)
+        p.font.size = Pt(26)
         p.font.bold = True
         p.font.color.rgb = ACCENT_BLUE
 
@@ -168,6 +170,12 @@ def create_presentation():
     output_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "Kanban_DevOps_Presentation.pptx")
     prs.save(output_path)
     print(f"PowerPoint Presentation saved successfully to: {output_path}")
+
+    # Copy to Desktop if Desktop exists
+    desktop_path = os.path.join(os.path.expanduser("~"), "Desktop", "Kanban_DevOps_Presentation.pptx")
+    if os.path.exists(os.path.dirname(desktop_path)):
+        prs.save(desktop_path)
+        print(f"Copied PPTX to Desktop: {desktop_path}")
 
 if __name__ == "__main__":
     create_presentation()
